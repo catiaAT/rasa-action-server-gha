@@ -33,10 +33,6 @@ inputs:
   dockerfile:
     description: "Path to a custom Dockerfile."
     required: false
-  rasa_sdk_version:
-    description: "Version of the Rasa SDK which should be used to build the image."
-    default: "latest"
-    required: false
   docker_build_args:
     description: "List of build-time variables."
     required: false
@@ -99,19 +95,7 @@ runs:
     - name: Set the Rasa SDK version
       shell: bash
       run: |
-        DOCKERHUB_TAGS_URL="https://registry.hub.docker.com/v2/repositories/rasa/rasa-sdk/tags?page_size=20000"
-        # Get the latest version
-        if [[ "${{ inputs.rasa_sdk_version }}" == "latest" ]]; then
-          LATEST_RASA_SDK_VERSION=$(curl -sL ${DOCKERHUB_TAGS_URL} | jq -r '.results[].name' | grep -vE 'refs|aws|latest' | sort -Vr | head -n1)
-          echo "RASA_SDK_VERSION=${LATEST_RASA_SDK_VERSION}" >> $GITHUB_ENV
-        else
-          # Validate Rasa SDK version
-          CHECK_VERSION=$(curl --silent ${DOCKERHUB_TAGS_URL} | jq -r '.results[] | select(.name=="${{ inputs.rasa_sdk_version }}") | .name')
-          if [[ "$CHECK_VERSION" != "${{ inputs.rasa_sdk_version }}" ]]; then
-            echo "::error::Rasa SDK in ${{ inputs.rasa_sdk_version }} version doesn't exist. Check if the given Rasa SDK version is valid, https://hub.docker.com/r/rasa/rasa-sdk/tags" && exit 1
-          fi
-          echo "RASA_SDK_VERSION=${{ inputs.rasa_sdk_version }}" >> $GITHUB_ENV
-        fi
+        echo "RASA_SDK_VERSION=3.16.1" >> $GITHUB_ENV
 
     - name: Docker login
       run: |-

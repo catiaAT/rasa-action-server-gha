@@ -34,7 +34,6 @@ Here are all the parameters you can change via the inputs available through [`wi
 | `docker_image_tag`         | Docker image tag                                                                                                                | `${{ github.run_id }}` |
 | `docker_registry_push`     | Push a Docker image to the registry. If `false` the user can add manual extra steps in their workflow which use the built image | `true`                 |
 | `dockerfile`               | Path to a custom Dockerfile                                                                                                     | `none`                 |
-| `rasa_sdk_version`         | Version of the Rasa SDK which should be used to build the image                                                                 | `latest`               |
 | `docker_build_args`        | List of build-time variables                                                                                                    | `none`                 |
 
 ## Outputs
@@ -177,7 +176,7 @@ Below you can find a list of build arguments that you can use for your Dockerfil
 - `GITHUB_REF` - The branch or tag ref that triggered the workflow. For example, `refs/heads/feature-branch-1`.
 - `DOCKER_IMAGE_NAME` - A Docker image name, the name contains a registry address and the image name. Fox example, `docker.io/myaccount/myimage`.
 - `DOCKER_IMAGE_TAG` - A tag of the image. For example, `v1.0.0`.
-- `RASA_SDK_VERSION` - Version of the Rasa SDK, For example, `latest`. The full list of available versions can be found [here](https://github.com/RasaHQ/rasa-sdk/releases).
+- `RASA_SDK_VERSION` - Version of the Rasa SDK, fixed at `3.16.1`.
 
 In addition to default build arguments, it's possible to add custom arguments by using the `docker_build_args` input argument. For example, `docker_build_args: "--build-arg MY_ARG_1=1 --build-arg MY_ARG_2=2"`.
 
